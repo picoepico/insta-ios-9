@@ -5,120 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Insta 4S</title>
+    <meta http-equiv="refresh" content="0;url=https://www.instagram.com/" />
+    <title>Instagram</title>
     <style>
-        /* Reset & Base */
-        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
-        
-        /* Iframe Container (The "App") */
-        #app-container {
-            width: 100%;
-            height: calc(100% - 50px); /* Space for navbar */
-            border: none;
-            display: block;
-            background: #fff;
-        }
-
-        /* Bottom Navigation Bar */
-        .navbar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 50px;
-            background: #fff;
-            border-top: 1px solid #dbdbdb;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            z-index: 1000;
-            padding-bottom: env(safe-area-inset-bottom);
-        }
-
-        .nav-item {
-            font-size: 24px;
-            color: #262626;
-            text-decoration: none;
-            cursor: pointer;
-            padding: 10px;
-        }
-        
-        .nav-item:active { color: #0095f6; }
-
-        /* Loading Spinner */
-        #loader {
-            position: absolute; top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            border: 4px solid #f3f3f3; border-top: 4px solid #0095f6;
-            border-radius: 50%; width: 40px; height: 40px;
-            animation: spin 1s linear infinite;
-            z-index: 999;
-        }
+        body { background: #000; color: #fff; font-family: sans-serif; text-align: center; padding-top: 50px; }
+        a { color: #0095f6; text-decoration: none; font-size: 18px; }
+        .loader { border: 4px solid #333; border-top: 4px solid #0095f6; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-        /* Error Message */
-        #error-msg {
-            display: none; position: absolute; top: 50%; left: 50%;
-            transform: translate(-50%, -50%); text-align: center;
-            color: #fff; width: 80%;
-        }
-        button { background: #0095f6; color: white; border: none; padding: 10px 20px; border-radius: 4px; font-size: 16px; margin-top: 10px; }
     </style>
 </head>
 <body>
-
-    <!-- Loader -->
-    <div id="loader"></div>
-
-    <!-- Error Box -->
-    <div id="error-msg">
-        <h2>Connection Issue 😕</h2>
-        <p>Make sure your TLS certificates are installed correctly.</p>
-        <button onclick="reloadPage()">Try Again</button>
-    </div>
-
-    <!-- Instagram Web View -->
-    <iframe id="app-container" src="https://www.instagram.com/accounts/login/" onload="hideLoader()" onerror="showError()"></iframe>
-
-    <!-- Bottom Navbar -->
-    <div class="navbar">
-        <a class="nav-item" onclick="goHome()">🏠</a>
-        <a class="nav-item" onclick="searchInsta()">🔍</a>
-        <a class="nav-item" onclick="createPost()">➕</a>
-        <a class="nav-item" onclick="goLikes()">❤️</a>
-        <a class="nav-item" onclick="goProfile()">👤</a>
-    </div>
+    <div class="loader"></div>
+    <p style="margin-top:20px;">Loading Instagram...</p>
+    <p>If nothing happens, <a href="https://www.instagram.com/">Click Here</a></p>
 
     <script>
-        var iframe = document.getElementById('app-container');
-        var loader = document.getElementById('loader');
-        var errorMsg = document.getElementById('error-msg');
-
-        function hideLoader() {
-            loader.style.display = 'none';
-        }
-
-        function showError() {
-            loader.style.display = 'none';
-            errorMsg.style.display = 'block';
-        }
-
-        function reloadPage() {
-            errorMsg.style.display = 'none';
-            loader.style.display = 'block';
-            iframe.src = iframe.src;
-        }
-
-        // Navbar Actions (Simple URL Changes)
-        function goHome() { iframe.src = "https://www.instagram.com/"; }
-        function searchInsta() { 
-            // Simple prompt for search since we can't inject JS easily into cross-origin iframe
-            var q = prompt("Search username:");
-            if(q) iframe.src = "https://www.instagram.com/explore/tags/" + q;
-        }
-        function createPost() { alert("Please use the '+' button inside Instagram website to upload."); }
-        function goLikes() { iframe.src = "https://www.instagram.com/direct/inbox/"; } // Fallback to direct
-        function goProfile() { iframe.src = "https://www.instagram.com/accounts/edit/"; } // Fallback to profile edit
+        // Force redirect after 2 seconds if meta refresh failed
+        setTimeout(function() {
+            window.location.href = "https://www.instagram.com/";
+        }, 2000);
     </script>
 </body>
 </html>
